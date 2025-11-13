@@ -4,7 +4,7 @@
 <head>
   <title>My Profile</title>
   <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
     body {
       background: #f5f7fa;
@@ -12,20 +12,60 @@
       color: #333;
       margin: 0;
       padding: 0;
+      text-align: center;
     }
 
     .container {
-      max-width: 900px;
-      margin: 60px auto;
+      max-width: 300px;
+      margin: 20px 10px;
       background: white;
       border-radius: 12px;
       padding: 40px;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .container form,
+    .container > div {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .container input,
+    .container select,
+    .container button {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .container button {
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .container button:hover {
+      background: #2980b9;
+    }
+
+    #update-button {
+      background: #27ae60;
+    }
+
+    #update-button:hover {
+      background: #229954;
     }
 
     .welcome {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
     }
 
     .welcome h1 {
@@ -39,22 +79,13 @@
       font-size: 1.1rem;
     }
 
-    .profile-info {
-      margin-bottom: 30px;
-    }
-
-    .profile-info h3 {
-      color: #3498db;
-      margin-bottom: 15px;
-    }
-
-    .profile-info p {
-      margin: 5px 0;
-      font-size: 1rem;
-    }
-
     .grades {
-      margin-top: 30px;
+      margin: 30px auto;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
     }
 
     .grades h3 {
@@ -83,9 +114,21 @@
       background-color: #f9f9f9;
     }
 
+    .fa-trash {
+      color: #e74c3c;
+      cursor: pointer;
+    }
+
+    .fa-trash:hover {
+      color: #c0392b;
+    }
+
     .logout {
       text-align: right;
       margin-top: 30px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .logout a {
@@ -97,50 +140,26 @@
     .logout a:hover {
       text-decoration: underline;
     }
+
+    .forms-section {
+      text-align: center;
+      margin: 20px 0;
+    }
   </style>
 </head>
 
 <body>
-  <div class="container">
+  <div>
     <div class="welcome">
       <h1>Welcome back, <%= user.local.email.split('@')[0] %>!</h1>
-      <p>We’re glad to have you here. This is your profile dashboard.</p>
+      <p>We're glad to have you here. This is your profile dashboard.</p>
     </div>
-
+    <div class="logout">
+      <a href="/logout"><i class="fa fa-sign-out"></i> Logout</a>
+    </div>
     <h1>Teacher Admin Page</h1>
 
-    <!-- Student Registry -->
-    <!-- Add Student -->
-    <section>
-      <div>
-        <h2>Add Student</h2>
-        <form action="/student" method="POST">
-          <input type="text" placeholder="Student Name" name="name" />
-          <input type="text" name="subject" placeholder="Subject">
-          <input type="number" name="midterm" placeholder="Midterm Grade">
-          <input type="number" name="final" placeholder="Final Grade">
-          <input type="number" name="average" placeholder="Average">
-          <button type="submit">Submit</button>
-        </form>
-      </div>
-    </section>
-
-    <div>
-      <h2>Edit Student Info</h2>
-
-      <select name="drop" id="dropDown">
-        <option value="">Select the student</option>
-        <% Student.forEach(user=> { %>
-          <option value="<%= user._id %>" data-subject="<%= user.subject %>" data-midterm="<%= user.midterm %>" data-final="<%= user.final %>" data-average="<%= user.average %>">
-            <%= user.name %>
-          </option>
-          <% }) %>
-      <input type="text" id="studentSubject" name="subject" placeholder="Subject">
-      <input type="number" id="studentGradeMidterm" name="midterm" placeholder="Midterm Grade">
-      <input type="number" id="studentGradeFinal" name="final" placeholder="Final Grade">
-      <input type="number" id="studentGradeAverage" name="average" placeholder="Average">
-      <button id="update-button">Update Student</button>
-    </div>
+    <!-- Grades Table at Top -->
     <div class="grades">
       <h3><i class="fa fa-bar-chart"></i> Grades</h3>
       <table>
@@ -158,12 +177,24 @@
         <tbody>
           <%for(let i=0; i<Student.length; i++){%>
             <tr>
-              <td style="display: none;"><%=Student[i]._id%></td>
-              <td><%=Student[i].name%></td>
-              <td><%=Student[i].subject%></td>
-              <td><%=Student[i].midterm%></td>
-              <td> <%=Student[i].final%> </td>
-              <td><%=Student[i].average%></td>
+              <td style="display: none;">
+                <%=Student[i]._id%>
+              </td>
+              <td>
+                <%=Student[i].name%>
+              </td>
+              <td>
+                <%=Student[i].subject%>
+              </td>
+              <td>
+                <%=Student[i].midterm%>
+              </td>
+              <td>
+                <%=Student[i].final%>
+              </td>
+              <td>
+                <%=Student[i].average%>
+              </td>
               <td><i class="fa fa-trash" aria-hidden="true"></i></td>
             </tr>
             <%}%>
@@ -171,9 +202,40 @@
       </table>
     </div>
 
-    <div class="logout">
-      <a href="/logout"><i class="fa fa-sign-out"></i> Logout</a>
-    </div>
+    <!-- Add and Edit Forms Side by Side -->
+    <section class="forms-section" style="display: flex; justify-content: center;">
+      <div class="container">
+        <h2>Add Student</h2>
+        <form action="/student" method="POST">
+          <input type="text" placeholder="Student Name" name="name" />
+          <input type="text" name="subject" placeholder="Subject">
+          <input type="number" name="midterm" placeholder="Midterm Grade">
+          <input type="number" name="final" placeholder="Final Grade">
+          <input type="number" name="average" placeholder="Average">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+      <div class="container" style="display: flex; flex-direction: column;">
+        <h2>Edit Student Info</h2>
+        <select name="drop" id="dropDown">
+          <option value="">Select the student</option>
+          <% Student.forEach(user=> { %>
+            <option value="<%= user._id %>" data-subject="<%= user.subject %>" data-midterm="<%= user.midterm %>"
+              data-final="<%= user.final %>" data-average="<%= user.average %>">
+              <%= user.name %>
+            </option>
+            <% }) %>
+        </select>
+        <input type="text" id="studentSubject" name="subject" placeholder="Subject">
+        <input type="number" id="studentGradeMidterm" name="midterm" placeholder="Midterm Grade">
+        <input type="number" id="studentGradeFinal" name="final" placeholder="Final Grade">
+        <input type="number" id="studentGradeAverage" name="average" placeholder="Average">
+        <button id="update-button">Update Student</button>
+      </div>
+    </section>
+
+
   </div>
 
   <script src="/main.js"></script>
